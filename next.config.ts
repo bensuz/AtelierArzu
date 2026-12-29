@@ -2,6 +2,14 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return ["arzudan\\.com\\.tr", "arzudan\\.vercel\\.app"].map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value: host }],
+      destination: "https://www.arzudan.com.tr/:path*",
+      permanent: true
+    }));
+  },
   async headers() {
     return [
       {

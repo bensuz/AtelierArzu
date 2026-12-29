@@ -1,7 +1,7 @@
 import { publicPageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { WhatsAppButton } from "@/components/whatsapp-button";
+import { InstagramButton } from "@/components/instagram-button";
 
 export const metadata = publicPageMetadata({
   title: "Kroşe Çanta Ölçü Rehberi",
@@ -39,7 +39,7 @@ export default function BagSizeGuidePage() {
             Ürün sayfalarındaki ölçüler çantanın dış ölçüleridir. Emin değilseniz modelin adını ve taşımak istediğiniz eşyanın ölçüsünü bana gönderin; birlikte kontrol edelim.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <WhatsAppButton message="Merhaba, bir modelin ölçüsü hakkında soru sormak istiyorum." label="Ölçü hakkında sorun" />
+            <InstagramButton />
             <Link href="/urunler" className="btn-secondary">Model ölçülerini karşılaştır</Link>
           </div>
         </header>

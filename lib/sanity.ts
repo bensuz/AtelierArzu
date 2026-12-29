@@ -1,8 +1,9 @@
 import { createClient } from "@sanity/client";
+import { approvedLocalPolicies } from "@/lib/policy-preview";
 import { products } from "@/lib/data";
 import editorialPosts from "@/lib/editorial-posts.json";
 import { formatTryPrice, parseTryPrice } from "@/lib/price";
-import { policyPages } from "@/lib/policies";
+import { policyPages, policyQuery, publishableBody } from "@/lib/policies";
 import { applyReviewedCopy } from "@/lib/product-copy";
 import type { BlogPost, Product } from "@/lib/types";
 
@@ -153,19 +154,25 @@ export async function getBlogPost(slug: string): Promise<BlogPost | undefined> {
 }
 
 export async function getPublishedPolicies() {
-  if (!client) return [];
+  const local = await approvedLocalPolicies();
+  if (!client) return local;
   const settings = await client.fetch<{
     deliveryAndReturns?: unknown[];
     privacyNotice?: unknown[];
+    privacyPolicy?: unknown[];
+    cookiePolicy?: unknown[];
+    salesProcess?: unknown[];
     updatedAt?: string;
   } | null>(
-    '*[_type == "siteSettings"] | order(_updatedAt desc)[0]{deliveryAndReturns, privacyNotice, "updatedAt": _updatedAt}',
+    policyQuery,
     {},
     { next: { revalidate: 300 } }
   );
 
   return policyPages.flatMap((page) => {
     const body = settings?.[page.field];
-    return body?.length ? [{ ...page, body, updatedAt: settings?.updatedAt }] : [];
+    return publishableBody(body)
+      ? [{ ...page, body, updatedAt: settings?.updatedAt }]
+      : local.filter((entry) => entry.slug === page.slug);
   });
 }

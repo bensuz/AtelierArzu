@@ -22,17 +22,13 @@ npm run dev
 
 Copy `.env.example` to `.env.local` and update:
 
-- `NEXT_PUBLIC_SITE_URL` (production URL; on Vercel it falls back to the
-  project's production domain when empty)
-- `NEXT_PUBLIC_WHATSAPP_PHONE`
-- `NEXT_PUBLIC_SUPPORT_EMAIL` (e-mail is hidden everywhere until set)
+- `NEXT_PUBLIC_SITE_URL=https://www.arzudan.com.tr` (canonical production origin)
 - `NEXT_PUBLIC_INSTAGRAM_HANDLE`
 - `NEXT_PUBLIC_BUSINESS_CITY` (defaults to Ankara; set to `-` to hide)
 - `NEXT_PUBLIC_SANITY_PROJECT_ID`
 - `NEXT_PUBLIC_SANITY_DATASET`
 
-Use the business WhatsApp number in international format with digits only.
-The WhatsApp buttons are disabled until a valid number is configured.
+See [launch instructions](docs/launch.md) for forms, private mail settings and consent.
 Sample products are available only in local development without Sanity
 configuration. The production catalog uses published Sanity documents.
 Static articles are available in every environment.
@@ -80,10 +76,10 @@ alt text for the current catalog, ready to enter in Studio.
 - Add reviewed delivery, returns, and privacy text to **Site Ayarları**.
   Publishing those fields adds the corresponding footer links and sitemap
   entries.
-- Set the final production URL, verify that domain in Google Search Console,
+- Verify `https://www.arzudan.com.tr/` in Google Search Console,
   submit `/sitemap.xml`, and inspect the homepage and priority product URLs.
   Test price and availability in Google's Rich Results Test.
 - Link Instagram posts to the exact product or article they show. When
-  analytics is reviewed and enabled, track WhatsApp opens as clicks and tally
+  analytics is reviewed and enabled, track Instagram DM opens as clicks and tally
   confirmed conversations and orders separately. Use consent-gated,
   production-only analytics and omit link URLs and message contents.

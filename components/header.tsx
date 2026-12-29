@@ -3,8 +3,8 @@ import Link from "next/link";
 import { HeaderChrome } from "@/components/header-chrome";
 import { MobileMenu } from "@/components/mobile-menu";
 import { NavLinks, type NavItem } from "@/components/nav-links";
-import { WhatsAppIcon } from "@/components/whatsapp-button";
-import { instagramUrl, siteConfig, whatsappUrl } from "@/lib/site";
+import { Instagram } from "lucide-react";
+import { instagramUrl, siteConfig, instagramDm } from "@/lib/site";
 
 const navItems: NavItem[] = [
   { href: "/urunler", label: "Ürünler" },
@@ -21,7 +21,6 @@ const mobileExtras: NavItem[] = [
 ];
 
 export function Header() {
-  const whatsapp = whatsappUrl("Merhaba, kroşe çantalarınız hakkında bilgi almak istiyorum.");
 
   return (
     <header className="site-header fixed inset-x-0 top-0 z-[60]">
@@ -48,21 +47,15 @@ export function Header() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          {whatsapp ? (
-            <a href={whatsapp} className="header-cta btn-primary hidden md:inline-flex">
-              <WhatsAppIcon className="h-4 w-4" />
-              WhatsApp
-            </a>
-          ) : (
-            <Link href="/iletisim" className="header-cta btn-primary hidden md:inline-flex">
-              Bize yazın
-            </Link>
-          )}
+          <a href={instagramDm} className="header-cta btn-primary hidden md:inline-flex">
+            <Instagram aria-hidden="true" className="h-4 w-4" />
+            Instagram
+          </a>
 
           <MobileMenu
             items={navItems}
             extras={mobileExtras}
-            whatsappHref={whatsapp}
+            dmHref={instagramDm}
             instagramHref={instagramUrl}
             instagramHandle={siteConfig.instagramHandle}
           />

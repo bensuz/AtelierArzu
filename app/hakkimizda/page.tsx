@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
 import { ProductCard } from "@/components/product-card";
-import { WhatsAppButton } from "@/components/whatsapp-button";
+import { InstagramButton } from "@/components/instagram-button";
 import { optionalImage } from "@/lib/assets";
 import { getProducts } from "@/lib/sanity";
 import { absoluteUrl, instagramUrl, siteConfig } from "@/lib/site";
@@ -146,7 +146,7 @@ export default async function AboutPage() {
             Beğendiğiniz modeli bana gönderin. İplik stoğuna göre uygun renk, askı ve ölçü seçeneklerini sizinle paylaşayım.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <WhatsAppButton message="Merhaba, özel renk veya ölçü seçenekleri hakkında bilgi almak istiyorum." />
+            <InstagramButton />
             <Link href="/sik-sorulan-sorular" className="btn-secondary">Sık sorulan sorular</Link>
           </div>
         </div>

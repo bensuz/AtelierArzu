@@ -36,7 +36,7 @@ export default async function ProductsPage({
         as="h1"
         eyebrow="Koleksiyon"
         title="Elde örülen çantalar"
-        description="Her modeli kendim tasarlayıp örüyorum. Beğendiğiniz çantanın adını WhatsApp’tan yazın; renk seçeneklerini, hazırlık süresini ve toplam tutarı birlikte netleştirelim."
+        description="Her modeli kendim tasarlayıp örüyorum. Beğendiğiniz çantanın adını Instagram’dan yazın; renk seçeneklerini, hazırlık süresini ve toplam tutarı birlikte netleştirelim."
         size="lg"
       />
 

@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { ProductCard } from "@/components/product-card";
-import { WhatsAppButton } from "@/components/whatsapp-button";
+import { InstagramButton } from "@/components/instagram-button";
 import { publicPageMetadata } from "@/lib/metadata";
 import { getBlogPost, getBlogPosts, getProducts } from "@/lib/sanity";
 import { absoluteUrl, instagramUrl, siteConfig } from "@/lib/site";
@@ -180,7 +180,7 @@ export default async function BlogDetailPage({
         </aside>
 
         <div className="mx-auto mt-10 flex max-w-[42rem] flex-wrap items-center gap-4">
-          <WhatsAppButton message={`Merhaba, "${post.title}" yazınızı okudum, bir sorum olacaktı.`} label="Soru sorun" />
+          <InstagramButton />
           <Link href="/sik-sorulan-sorular" className="text-link text-sm">Sık sorulan sorular</Link>
         </div>
       </article>

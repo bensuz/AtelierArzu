@@ -394,3 +394,17 @@ html[data-menu="open"] .header-logo {
 .sticky-cta {
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
+
+/* Leave room to scroll the final controls above the non-modal notice. */
+html:has(#cookie-banner) {
+  scroll-padding-bottom: var(--cookie-space);
+}
+body:has(#cookie-banner) {
+  padding-bottom: var(--cookie-space);
+}
+html[data-menu="open"] #cookie-banner {
+  display: none;
+}
+body:has(#cookie-banner) .sticky-cta {
+  bottom: var(--cookie-space);
+}

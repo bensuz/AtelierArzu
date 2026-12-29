@@ -2,12 +2,12 @@ import { publicPageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
-import { WhatsAppButton } from "@/components/whatsapp-button";
-import { absoluteUrl, siteConfig } from "@/lib/site";
+import { InstagramButton } from "@/components/instagram-button";
+import { absoluteUrl } from "@/lib/site";
 
 export const metadata = publicPageMetadata({
-  title: "WhatsApp’tan Kroşe Çanta Siparişi Nasıl Verilir?",
-  description: "Arzu’dan el örgüsü çanta siparişinin adımları: modeli seçin, WhatsApp’tan yazın, kargo dahil toplam tutarı ve teslimat süresini onaydan önce öğrenin.",
+  title: "Kroşe Çanta Siparişi Nasıl Verilir?",
+  description: "Arzu’dan el örgüsü çanta siparişinin adımları: modeli seçin, Instagram’dan yazın, kargo dahil toplam tutarı ve teslimat süresini onaydan önce öğrenin.",
   path: "/siparis-rehberi"
 });
 
@@ -18,8 +18,8 @@ const steps = [
     link: { href: "/urunler", label: "Koleksiyon" }
   },
   {
-    title: "WhatsApp’tan sorun",
-    text: "Modelin adını ya da sayfa bağlantısını gönderin. Ürün sayfasındaki buton, modelin adını içeren hazır bir mesaj açar."
+    title: "Instagram’dan veya e-postayla sorun",
+    text: "Modelin adını ya da sayfa bağlantısını gönderin. Ürün sayfasındaki bilgi bağlantısını da kullanabilirsiniz."
   },
   {
     title: "Uygunluğu teyit edin",
@@ -34,8 +34,8 @@ const steps = [
     text: "Onay vermeden önce model, renk, toplam tutar, tahmini teslimat ve sipariş koşullarını içeren bir özet alırsınız. Özel üretimlerde cayma hakkı istisnası varsa burada belirtilir."
   },
   {
-    title: "Onaylayın ve ödeyin",
-    text: "Özeti onayladığınızda ödeme bilgilerini paylaşırım. Ödeme teyit edildiğinde çantanız hazırlanmaya başlar."
+    title: "Ödeme koşullarını inceleyin",
+    text: "Ön bilgilendirme ve sözleşme size iletilir. Ödeme yükümlülüğü doğuran siparişi ayrıca onaylarsanız ödeme koşulları bireysel olarak düzenlenir. Sitede ödeme alınmaz."
   },
   {
     title: "Kargoya veriliş",
@@ -50,7 +50,7 @@ export default function OrderGuidePage() {
         data={{
           "@context": "https://schema.org",
           "@type": "HowTo",
-          name: "WhatsApp’tan kroşe çanta siparişi nasıl verilir?",
+          name: "Kroşe çanta siparişi nasıl verilir?",
           description: metadata.description,
           step: steps.map((step, index) => ({
             "@type": "HowToStep",
@@ -68,20 +68,17 @@ export default function OrderGuidePage() {
             <p className="eyebrow">Sipariş rehberi</p>
             <h1 className="mt-4 font-serif text-5xl leading-[0.98] text-charcoal sm:text-6xl">Nasıl sipariş verilir?</h1>
             <p className="mt-6 text-lg leading-8 text-charcoal/80">
-              Sitede sepet ya da ödeme adımı yok. Siparişler WhatsApp üzerinden, birlikte konuşarak alınıyor; böylece renk, ölçü ve teslimat tarihi gibi ayrıntıları başta netleştirebiliyoruz.
+              Siparişleri Instagram veya e-posta üzerinden görüşüyoruz. Sitede ödeme alınmaz. Bilgi istemek sipariş ya da ödeme yükümlülüğü doğurmaz.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              {siteConfig.phone ? (
-                <WhatsAppButton message="Merhaba, sipariş hakkında bilgi almak istiyorum." />
-              ) : (
-                <Link href="/iletisim" className="btn-primary">Bana ulaşın</Link>
-              )}
+              <InstagramButton />
+              <Link href="/iletisim" className="btn-secondary">Bizimle İletişime Geç</Link>
               <Link href="/urunler" className="btn-secondary">Koleksiyonu incele</Link>
             </div>
             <dl className="mt-10 grid gap-4 border-t border-charcoal/10 pt-6 text-sm sm:grid-cols-2 lg:grid-cols-1">
               <div>
                 <dt className="font-semibold text-charcoal">Ne zaman ödeme yaparım?</dt>
-                <dd className="mt-1 leading-6 text-charcoal/70">Yalnızca yazılı sipariş özetini onayladıktan sonra.</dd>
+                <dd className="mt-1 leading-6 text-charcoal/70">Sitede ödeme alınmaz. Instagram veya e-posta üzerinden sipariş verirseniz ödeme zamanı size onaydan önce yazılı olarak bildirilir.</dd>
               </div>
               <div>
                 <dt className="font-semibold text-charcoal">Kargo ücreti dahil mi?</dt>

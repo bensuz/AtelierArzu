@@ -1,3 +1,5 @@
+import { catalogueItem } from "@/lib/analytics";
+import { ContactForm } from "@/components/contact-form";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,10 +10,10 @@ import { ProductCard } from "@/components/product-card";
 import { ProductGallery } from "@/components/product-gallery";
 import { SectionHeading } from "@/components/section-heading";
 import { StickyProductCta } from "@/components/sticky-product-cta";
-import { WhatsAppButton } from "@/components/whatsapp-button";
+import { InstagramButton } from "@/components/instagram-button";
 import { publicPageMetadata } from "@/lib/metadata";
 import { getBlogPosts, getProduct, getProducts } from "@/lib/sanity";
-import { absoluteUrl, siteConfig, whatsappUrl } from "@/lib/site";
+import { absoluteUrl, siteConfig } from "@/lib/site";
 import type { Product } from "@/lib/types";
 
 const offerAvailability = {
@@ -74,8 +76,7 @@ export default async function ProductDetailPage({
     .slice(0, 3);
   const guides = posts.filter((post) => post.relatedProducts?.includes(product.slug));
   const availability = availabilityCopy[product.availability];
-  const whatsappMessage = `Merhaba, ${product.name} modeli hakkında bilgi almak istiyorum. ${absoluteUrl(`/urunler/${product.slug}`)}`;
-  const whatsappHref = whatsappUrl(whatsappMessage);
+
   const intro = product.editorial?.intro ?? product.description;
   const usesPlaceholderImage = gallery.some((image) => image.src === "/images/atelier-hero.png");
 
@@ -153,21 +154,22 @@ export default async function ProductDetailPage({
               </ul>
             ) : null}
 
-            <div id="urun-cta" className="mt-8 rounded-lg border border-burgundy/10 bg-cream/60 p-5">
-              <WhatsAppButton label="WhatsApp’tan sor ve sipariş ver" message={whatsappMessage} className="w-full sm:w-auto" />
+            <div id="urun-cta" data-catalogue-item={JSON.stringify(catalogueItem(product))} className="scroll-mt-28 mt-8 rounded-lg border border-burgundy/10 bg-cream/60 p-5">
+              <InstagramButton />
+              <ContactForm product={product.name} />
               <dl className="mt-4 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
                 <div className="flex gap-2">
-                  <dt className="text-charcoal/55">Hazırlık süresi</dt>
+                  <dt className="text-charcoal/75">Hazırlık süresi</dt>
                   <dd className="font-medium text-charcoal">{product.makingTime}</dd>
                 </div>
                 {product.shippingEstimate && (
                   <div className="flex gap-2">
-                    <dt className="text-charcoal/55">Kargoya veriliş</dt>
+                    <dt className="text-charcoal/75">Kargoya veriliş</dt>
                     <dd className="font-medium text-charcoal">{product.shippingEstimate}</dd>
                   </div>
                 )}
               </dl>
-              <p className="mt-3 text-xs leading-5 text-charcoal/60">
+              <p className="mt-3 text-xs leading-5 text-charcoal/75">
                 Kargo ücreti, tahmini teslimat tarihi ve toplam tutar siparişi onaylamanızdan önce yazılı olarak paylaşılır.{" "}
                 <Link href="/siparis-rehberi" className="text-link">Sipariş adımları</Link>
               </p>
@@ -280,7 +282,7 @@ export default async function ProductDetailPage({
         ) : null}
       </div>
 
-      <StickyProductCta href={whatsappHref} price={product.price} name={product.name} watchId="urun-cta" />
+      <StickyProductCta href="#urun-cta" price={product.price} name={product.name} watchId="urun-cta" />
     </>
   );
 }

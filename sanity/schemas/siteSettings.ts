@@ -7,9 +7,11 @@ export const siteSettings = defineType({
   fields: [
     defineField({ name: "title", title: "Site başlığı", type: "string", validation: (rule) => rule.required() }),
     defineField({ name: "description", title: "Site açıklaması", type: "text", rows: 3, validation: (rule) => rule.required() }),
-    defineField({ name: "whatsappPhone", title: "WhatsApp telefon", type: "string", validation: (rule) => rule.required() }),
-    defineField({ name: "instagramUrl", title: "Instagram URL", type: "url" }),
-    defineField({ name: "email", title: "E-posta", type: "email" }),
+    ...[
+      ["privacyPolicy", "Gizlilik Politikası"],
+      ["cookiePolicy", "Çerez Politikası"],
+      ["salesProcess", "Satış ve Sipariş Süreci"]
+    ].map(([name, title]) => defineField({ name, title, type: "array", of: [{ type: "block" }] })),
     defineField({
       name: "deliveryAndReturns",
       title: "Teslimat, İade ve Cayma Hakkı",

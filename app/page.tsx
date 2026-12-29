@@ -1,3 +1,4 @@
+import { catalogueItem } from "@/lib/analytics";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -6,7 +7,7 @@ import { CollectionCarousel } from "@/components/collection-carousel";
 import { JsonLd } from "@/components/json-ld";
 import { ProductCard } from "@/components/product-card";
 import { SectionHeading } from "@/components/section-heading";
-import { WhatsAppButton } from "@/components/whatsapp-button";
+import { InstagramButton } from "@/components/instagram-button";
 import { optionalImage } from "@/lib/assets";
 import { getFeaturedFaq } from "@/lib/faq";
 import { getBlogPosts, getProducts } from "@/lib/sanity";
@@ -20,9 +21,9 @@ export const metadata: Metadata = {
 
 const orderSteps = [
   { title: "Ürünü keşfet", text: "Koleksiyondan beğendiğiniz modeli seçin; ölçü, askı ve renk bilgisi ürün sayfasında." },
-  { title: "WhatsApp’tan yazın", text: "Modelin adını ya da bağlantısını gönderin. Renk isteğiniz varsa ilk mesajda belirtin." },
+  { title: "Instagram’dan yazın", text: "Modelin adını ya da bağlantısını gönderin. Renk isteğiniz varsa ilk mesajda belirtin." },
   { title: "Detayları ve tutarı öğrenin", text: "Uygun renkleri, hazırlık süresini ve kargo dahil toplam tutarı yazılı olarak paylaşırım." },
-  { title: "Siparişi onaylayın", text: "Özeti onayladığınızda ödeme ve gönderim bilgilerini netleştirir, çantanızı hazırlamaya başlarım." }
+  { title: "Koşulları inceleyin", text: "Satın almadan önce teslimat ve sözleşme koşullarını birlikte netleştiririz." }
 ];
 
 const craftDetails = [
@@ -79,8 +80,8 @@ export default async function HomePage() {
           ...(instagramUrl ? { sameAs: [instagramUrl] } : {}),
           contactPoint: {
             "@type": "ContactPoint",
-            ...(siteConfig.email ? { email: siteConfig.email } : {}),
-            ...(siteConfig.phone ? { telephone: `+${siteConfig.phone}` } : {}),
+            url: absoluteUrl("/iletisim"),
+            email: siteConfig.publicEmail,
             contactType: "customer service",
             availableLanguage: ["Turkish"]
           }
@@ -110,7 +111,7 @@ export default async function HomePage() {
               Her ilmeği tek tek, kendi ellerimle örüyorum.
             </p>
             <p className="mt-4 max-w-md text-base leading-7 text-ivory/80 sm:text-lg sm:leading-8">
-              Çantalarımı kendim tasarlıyor, hasır iple örüyor ve az sayıda hazırlıyorum. Beğendiğiniz modeli WhatsApp’tan yazmanız yeterli.
+              Çantalarımı kendim tasarlıyor, hasır iple örüyor ve az sayıda hazırlıyorum. Beğendiğiniz modeli Instagram’dan yazmanız yeterli.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link href={collection.length ? "#koleksiyon" : "/urunler"} className="btn-light">
@@ -124,7 +125,7 @@ export default async function HomePage() {
           </div>
           {heroPrimary && (
             <Link
-              href={`/urunler/${heroPrimary.product.slug}`}
+              data-catalogue-item={JSON.stringify(catalogueItem(heroPrimary.product))} href={`/urunler/${heroPrimary.product.slug}`}
               className="focus-ring absolute bottom-6 right-4 hidden items-center gap-3 rounded-full bg-ivory/90 py-1.5 pl-1.5 pr-4 text-xs font-semibold text-charcoal shadow-sm backdrop-blur hover:text-burgundy sm:right-6 lg:right-8 lg:inline-flex"
             >
               <span className="relative h-9 w-9 overflow-hidden rounded-full">
@@ -228,7 +229,7 @@ export default async function HomePage() {
                     <h3 className="mt-3 font-serif text-3xl text-charcoal sm:text-4xl">{detail.title}</h3>
                     <p className="mt-4 text-base leading-8 text-charcoal/75 sm:text-lg">{detail.text}</p>
                     {picture && (
-                      <Link href={`/urunler/${picture.product.slug}`} className="text-link mt-5 inline-block text-sm">
+                      <Link data-catalogue-item={JSON.stringify(catalogueItem(picture.product))} href={`/urunler/${picture.product.slug}`} className="text-link mt-5 inline-block text-sm">
                         Fotoğraftaki model: {picture.product.name}
                       </Link>
                     )}
@@ -248,7 +249,7 @@ export default async function HomePage() {
               <p className="eyebrow !text-ivory/60">Sipariş</p>
               <h2 className="mt-4 font-serif text-4xl leading-[1.05] text-ivory sm:text-5xl">Nasıl sipariş verilir?</h2>
               <p className="mt-4 text-ivory/75">
-                Sitede sepet yok; siparişler WhatsApp üzerinden, birlikte konuşarak alınıyor. Dört adımda tamamlanıyor.
+                Instagram veya e-posta yoluyla bilgi isteyebilirsiniz. Mesajınız sipariş ya da ödeme yükümlülüğü oluşturmaz.
               </p>
             </div>
             <Link href="/siparis-rehberi" className="footer-link text-sm font-semibold text-ivory/85">
@@ -266,7 +267,7 @@ export default async function HomePage() {
             ))}
           </ol>
           <div className="mt-12 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <WhatsAppButton variant="light" label="WhatsApp’tan yazın" message="Merhaba, kroşe çantalarınız hakkında bilgi almak istiyorum." />
+            <InstagramButton variant="light" />
             <p className="text-sm text-ivory/65">Toplam tutar ve teslimat tarihi onaydan önce yazılı olarak paylaşılır.</p>
           </div>
         </div>

@@ -2,9 +2,17 @@ import type { Metadata } from "next";
 import "@fontsource-variable/cormorant-garamond/wght.css";
 import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 import "./globals.css";
+import { CookieConsent } from "@/components/cookie-consent";
+import { Newsletter } from "@/components/contact-form";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { siteConfig } from "@/lib/site";
+
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
+const container = process.env.NODE_ENV === "production" &&
+  process.env.VERCEL_ENV === "production" &&
+  process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === "true" &&
+  gtmId && /^GTM-[A-Z0-9]+$/.test(gtmId) ? gtmId : null;
 
 const defaultTitle = `${siteConfig.name} | El Yapımı Kroşe Çantalar`;
 
@@ -65,7 +73,9 @@ export default function RootLayout({
         </a>
         <Header />
         <main id="icerik" className="pt-[var(--site-header-height)]">{children}</main>
+        <Newsletter />
         <Footer />
+        <CookieConsent container={container} />
       </body>
     </html>
   );

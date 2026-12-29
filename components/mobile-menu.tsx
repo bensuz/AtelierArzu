@@ -6,12 +6,11 @@ import { Instagram, Menu, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import type { NavItem } from "@/components/nav-links";
-import { WhatsAppIcon } from "@/components/whatsapp-button";
 
 type MobileMenuProps = {
   items: NavItem[];
   extras: NavItem[];
-  whatsappHref?: string;
+  dmHref?: string;
   instagramHref?: string;
   instagramHandle?: string;
 };
@@ -20,7 +19,7 @@ const subscribeNoop = () => () => {};
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export function MobileMenu({ items, extras, whatsappHref, instagramHref, instagramHandle }: MobileMenuProps) {
+export function MobileMenu({ items, extras, dmHref, instagramHref, instagramHandle }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -167,10 +166,10 @@ export function MobileMenu({ items, extras, whatsappHref, instagramHref, instagr
           </nav>
 
           <div className="mobile-panel-item mt-auto pt-10" style={{ "--i": items.length + extras.length } as React.CSSProperties}>
-            {whatsappHref ? (
-              <a href={whatsappHref} tabIndex={open ? 0 : -1} className="btn-primary w-full">
-                <WhatsAppIcon className="h-4 w-4" />
-                WhatsApp’tan yazın
+            {dmHref ? (
+              <a href={dmHref} tabIndex={open ? 0 : -1} className="btn-primary w-full">
+                <Instagram aria-hidden="true" className="h-4 w-4" />
+                Instagram’dan Bilgi Al
               </a>
             ) : (
               <Link href="/iletisim" tabIndex={open ? 0 : -1} className="btn-primary w-full">

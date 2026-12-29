@@ -48,8 +48,8 @@ export function getFaqSections(city?: string): FaqSection[] {
       title: "Sipariş, teslimat ve iade",
       questions: [
         {
-          question: "WhatsApp’tan nasıl sipariş verilir?",
-          answer: "Beğendiğiniz modelin adını veya bağlantısını gönderin, varsa renk isteğinizi yazın. Ürünü, kargo dahil toplam tutarı ve teslimat bilgisini yazılı olarak paylaştıktan sonra onayınızla sipariş kesinleşir.",
+          question: "Bir model hakkında nasıl bilgi alabilirim?",
+          answer: "Instagram’dan veya e-postayla yazın. Mesajınız sipariş ya da ödeme yükümlülüğü doğurmaz. Uygunluk, fiyat, kargo, teslimat süresi ve sözleşme koşullarını satın almadan önce yazılı olarak netleştiririz.",
           link: { href: "/siparis-rehberi", label: "Sipariş adımları" },
           featured: true
         },
@@ -64,7 +64,7 @@ export function getFaqSections(city?: string): FaqSection[] {
         },
         {
           question: "Kişiye özel siparişler iade edilebilir mi?",
-          answer: "İsteğinize göre özel olarak hazırlanan ürünler cayma hakkı istisnasına girebilir. Ayıplı ürünlere ilişkin yasal haklarınız saklıdır. Seçtiğiniz modele uygulanacak koşulları siparişi onaylamadan önce yazılı olarak teyit edebilirsiniz.",
+          answer: "Standart modellerde kural olarak teslimden itibaren 14 gün içinde cayabilirsiniz. El yapımı olması bu hakkı kaldırmaz. Sizin için özel ölçüde hazırlanan bir ürün ise istisna kapsamına girebilir. Ayıplı ürünlere ilişkin yasal haklarınız saklıdır. Seçtiğiniz modele uygulanacak koşulları siparişi onaylamadan önce yazılı olarak teyit edebilirsiniz.",
           link: { href: "/iletisim", label: "İade koşulları için bana yazın" }
         }
       ]

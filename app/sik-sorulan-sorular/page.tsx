@@ -2,14 +2,14 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
-import { WhatsAppButton } from "@/components/whatsapp-button";
+import { InstagramButton } from "@/components/instagram-button";
 import { getFaqSections } from "@/lib/faq";
 import { publicPageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
 
 export const metadata = publicPageMetadata({
   title: "Sık Sorulan Sorular",
-  description: "Arzu’dan çantaları nasıl üretiliyor? WhatsApp siparişi, renk seçenekleri, hazırlık süresi, ölçü, bakım ve iade hakkında yanıtlar.",
+  description: "Arzu’dan çantaları nasıl üretiliyor? Bilgi talebi, renk seçenekleri, hazırlık süresi, ölçü, bakım ve iade hakkında yanıtlar.",
   path: "/sik-sorulan-sorular"
 });
 
@@ -52,7 +52,7 @@ export default function FrequentlyAskedQuestionsPage() {
             <div className="mt-10 border-t border-charcoal/10 pt-6">
               <p className="text-sm text-charcoal/70">Sorunuzun yanıtını bulamadınız mı?</p>
               <div className="mt-3 flex flex-wrap gap-3">
-                <WhatsAppButton message="Merhaba, bir sorum olacaktı." label="WhatsApp’tan sorun" />
+                <InstagramButton />
                 <Link href="/iletisim" className="btn-secondary">İletişim</Link>
               </div>
             </div>

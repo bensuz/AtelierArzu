@@ -6,6 +6,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [products, posts, policies] = await Promise.all([getProducts(), getBlogPosts(), getPublishedPolicies()]);
   const staticRoutes = ["", "/urunler", "/hakkimizda", "/malzemeler-ve-bakim", "/blog", "/iletisim", "/siparis-rehberi", "/sik-sorulan-sorular", "/canta-olcu-rehberi"];
 
+  if (!policies.some((page) => page.slug === "cerezler")) staticRoutes.push("/bilgiler/cerezler");
+
   return [
     ...staticRoutes.map((route) => ({
       url: absoluteUrl(route)

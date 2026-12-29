@@ -1,9 +1,10 @@
+import { CookiePreferencesLink } from "@/components/cookie-consent";
 import Image from "next/image";
 import Link from "next/link";
-import { Instagram, Mail } from "lucide-react";
-import { WhatsAppIcon } from "@/components/whatsapp-button";
+import { Instagram } from "lucide-react";
+import { policyPages } from "@/lib/policies";
 import { getPublishedPolicies } from "@/lib/sanity";
-import { instagramUrl, siteConfig, whatsappUrl } from "@/lib/site";
+import { instagramUrl, siteConfig } from "@/lib/site";
 
 const footerPages = [
   { href: "/urunler", label: "Ürünler" },
@@ -20,16 +21,19 @@ const footerHelp = [
 ];
 
 export async function Footer() {
-  const whatsapp = whatsappUrl();
   const policies = await getPublishedPolicies().catch((error: unknown) => {
     console.error("Could not load published policy links", error);
     return [];
   });
   const legalLinks = [
-    ...policies.map(({ slug, title }) => ({ href: `/bilgiler/${slug}`, label: title })),
-    ...(siteConfig.sellerName && siteConfig.sellerAddress
-      ? [{ href: "/iletisim#satici-bilgileri", label: "Satıcı Bilgileri" }]
-      : [])
+    ...(process.env.NODE_ENV === "development"
+      ? policyPages.filter((page) => !policies.some((published) => published.slug === page.slug))
+          .map(({ slug, title }) => ({ href: `/bilgiler/${slug}`, label: `${title} (taslak)` }))
+      : []),
+    ...(process.env.NODE_ENV !== "development" && !policies.some((page) => page.slug === "cerezler")
+      ? [{ href: "/bilgiler/cerezler", label: "Çerez Politikası" }]
+      : []),
+    ...policies.map(({ slug, title }) => ({ href: `/bilgiler/${slug}`, label: title }))
   ];
 
   return (
@@ -71,14 +75,6 @@ export async function Footer() {
           <div className="min-w-0">
             <h2 className="text-[0.7rem] font-semibold uppercase tracking-[0.26em] text-ivory/55">Bana ulaşın</h2>
             <ul className="mt-5 grid gap-3 text-sm text-ivory/80">
-              {whatsapp && (
-                <li>
-                  <a className="footer-link inline-flex items-center gap-2" href={whatsapp}>
-                    <WhatsAppIcon className="h-4 w-4 shrink-0" />
-                    WhatsApp
-                  </a>
-                </li>
-              )}
               {instagramUrl && (
                 <li>
                   <a className="footer-link inline-flex items-center gap-2" href={instagramUrl} rel="me noopener" target="_blank">
@@ -87,28 +83,18 @@ export async function Footer() {
                   </a>
                 </li>
               )}
-              {siteConfig.email && (
-                <li>
-                  <a className="footer-link inline-flex items-center gap-2" href={`mailto:${siteConfig.email}`}>
-                    <Mail aria-hidden="true" className="h-4 w-4 shrink-0" />
-                    <span className="break-all">{siteConfig.email}</span>
-                  </a>
-                </li>
-              )}
-              {!whatsapp && !siteConfig.email && (
-                <li>
-                  <Link href="/iletisim" className="footer-link">İletişim sayfası</Link>
-                </li>
-              )}
+              <li><a className="footer-link break-all" href={`mailto:${siteConfig.publicEmail}`}>{siteConfig.publicEmail}</a></li>
+              <li><Link className="footer-link" href="/iletisim">Bizimle İletişime Geç</Link></li>
             </ul>
             <p className="mt-6 text-xs leading-5 text-ivory/55">
-              Sipariş WhatsApp üzerinden alınır. Toplam tutar ve teslimat süresi onaydan önce yazılı olarak paylaşılır.
+              Bilgi talebiniz sipariş oluşturmaz. Toplam tutar ve teslimat süresi onaydan önce yazılı olarak paylaşılır.
             </p>
           </div>
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-ivory/15 pt-6 text-xs text-ivory/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {siteConfig.name}. Tüm hakları saklıdır.</p>
+          <CookiePreferencesLink />
           {legalLinks.length > 0 && (
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
               {legalLinks.map(({ href, label }) => (

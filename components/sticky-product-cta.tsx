@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { WhatsAppIcon } from "@/components/whatsapp-button";
+
 
 type StickyProductCtaProps = {
   href?: string;
@@ -48,8 +48,7 @@ export function StickyProductCta({ href, price, name, watchId }: StickyProductCt
           <p className="text-sm font-semibold text-charcoal/80">{price}</p>
         </div>
         <a href={href} tabIndex={visible ? 0 : -1} className="btn-primary shrink-0 !px-5">
-          <WhatsAppIcon className="h-4 w-4" />
-          WhatsApp’tan sor
+          Bilgi Al
         </a>
       </div>
     </div>

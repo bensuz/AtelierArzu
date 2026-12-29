@@ -1,3 +1,4 @@
+import { catalogueItem } from "@/lib/analytics";
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/lib/types";
@@ -20,7 +21,7 @@ export function ProductCard({ product, priority = false, sizes = "(min-width: 12
 
   return (
     <article className="product-card group">
-      <Link href={`/urunler/${product.slug}`} className="focus-ring block rounded-[0.375rem]">
+      <Link data-catalogue-item={JSON.stringify(catalogueItem(product))} href={`/urunler/${product.slug}`} className="focus-ring block rounded-[0.375rem]">
         <div className="image-frame aspect-[4/5]">
           <Image
             src={product.image}
