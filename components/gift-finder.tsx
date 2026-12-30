@@ -31,13 +31,14 @@ function Choices<K extends string>({ options, choose }: {
 
 export function GiftFinder({ products }: { products: CardProduct[] }) {
   const [answers, setAnswers] = useState<Answers>([]);
+  const section = useRef<HTMLElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
 
   function change(next: Answers) {
     setAnswers(next);
     requestAnimationFrame(() => {
       heading.current?.focus({ preventScroll: true });
-      heading.current?.scrollIntoView({ block: "nearest" });
+      section.current?.scrollIntoView({ block: "start" });
     });
   }
 
@@ -57,7 +58,7 @@ export function GiftFinder({ products }: { products: CardProduct[] }) {
   ];
 
   return (
-    <section id="hediye-bulucu" aria-labelledby="finder-heading" className="mt-9 scroll-mt-32 rounded-lg bg-cream p-5 sm:p-8">
+    <section ref={section} id="hediye-bulucu" aria-labelledby="finder-heading" className="mt-9 rounded-lg bg-cream p-5 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="eyebrow flex items-center gap-2">
           <Gift className="h-4 w-4" aria-hidden="true" /> Hediye bulucu
@@ -77,7 +78,7 @@ export function GiftFinder({ products }: { products: CardProduct[] }) {
           </button>
         )}
       </div>
-      <h2 ref={heading} tabIndex={-1} id="finder-heading" className="mt-4 scroll-mt-44 font-serif text-3xl outline-none sm:text-4xl">
+      <h2 ref={heading} tabIndex={-1} id="finder-heading" className="mt-4 font-serif text-3xl outline-none sm:text-4xl">
         {questions[answers.length]}
       </h2>
       {recipient && (

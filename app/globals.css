@@ -27,6 +27,11 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+main section[id],
+#urun-cta {
+  scroll-margin-top: calc(var(--site-header-height) + 1.25rem);
+}
+
 body {
   margin: 0;
   background: #fdf9f2;
@@ -399,8 +404,8 @@ html[data-menu="open"] .header-logo {
 html:has(#cookie-banner) {
   scroll-padding-bottom: var(--cookie-space);
 }
-body:has(#cookie-banner) {
-  padding-bottom: var(--cookie-space);
+body:has(#cookie-banner) > footer > div {
+  padding-bottom: max(2.5rem, calc(var(--cookie-space, 0px) + 1rem));
 }
 html[data-menu="open"] #cookie-banner {
   display: none;

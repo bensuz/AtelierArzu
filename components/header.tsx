@@ -43,7 +43,7 @@ export function Header() {
           <NavLinks
             items={navItems}
             className="flex items-center gap-4 xl:gap-8"
-            linkClassName="nav-link focus-ring rounded-sm whitespace-nowrap text-[0.9375rem] xl:text-[1.0625rem] font-medium text-charcoal/85 hover:text-charcoal aria-[current=page]:text-burgundy"
+            linkClassName="nav-link focus-ring rounded-sm whitespace-nowrap text-sm xl:text-base font-medium text-charcoal/85 hover:text-charcoal aria-[current=page]:text-burgundy"
           />
         </nav>
 

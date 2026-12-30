@@ -60,7 +60,7 @@ export default function FrequentlyAskedQuestionsPage() {
 
           <div className="space-y-14">
             {sections.map((section) => (
-              <section key={section.id} id={section.id} className="scroll-mt-[calc(var(--site-header-height)+1rem)]">
+              <section key={section.id} id={section.id}>
                 <h2 className="font-serif text-3xl text-burgundy sm:text-4xl">{section.title}</h2>
                 <div className="mt-4 divide-y divide-charcoal/10 border-y border-charcoal/10">
                   {section.questions.map(({ question, answer, link }) => (

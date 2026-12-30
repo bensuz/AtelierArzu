@@ -137,7 +137,7 @@ export function MobileMenu({ items, extras, dmHref, instagramHref, instagramHand
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       tabIndex={open ? 0 : -1}
-                      className={`focus-ring flex items-center justify-between rounded-sm py-4 font-serif text-[2rem] leading-none ${active ? "text-burgundy" : "text-charcoal"}`}
+                      className={`focus-ring flex items-center justify-between rounded-sm py-4 font-serif text-[1.9375rem] leading-none ${active ? "text-burgundy" : "text-charcoal"}`}
                     >
                       {item.label}
                       <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${active ? "bg-burgundy" : "bg-transparent"}`} />

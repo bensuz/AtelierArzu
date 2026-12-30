@@ -156,7 +156,7 @@ export default async function ProductDetailPage({
               </ul>
             ) : null}
 
-            <div id="urun-cta" data-catalogue-item={JSON.stringify(catalogueItem(product))} className="scroll-mt-28 mt-8 rounded-lg border border-burgundy/10 bg-cream/60 p-5">
+            <div id="urun-cta" data-catalogue-item={JSON.stringify(catalogueItem(product))} className="mt-8 rounded-lg border border-burgundy/10 bg-cream/60 p-5">
               <InstagramButton />
               <ContactForm product={product.name} />
               <dl className="mt-4 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
