@@ -3,8 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/lib/types";
 
+export type CardProduct = Pick<Product,
+  "slug" | "name" | "category" | "priceAmount" | "price" | "availability" | "image" | "imageDetails" | "description"
+> & { editorial?: { intro: string } };
+
 type ProductCardProps = {
-  product: Product;
+  product: CardProduct;
   priority?: boolean;
   sizes?: string;
   summary?: string;

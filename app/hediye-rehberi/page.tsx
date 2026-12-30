@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { GiftFinder } from "@/components/gift-finder";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { SectionHeading } from "@/components/section-heading";
 import { giftGuide, occasions } from "@/lib/gift-guides";
@@ -14,12 +15,19 @@ export const metadata = publicPageMetadata({
 });
 
 export default async function GiftGuidePage() {
-  const products = new Map((await getProducts()).map((product) => [product.slug, product]));
+  const catalogue = await getProducts();
+  const products = new Map(catalogue.map((product) => [product.slug, product]));
   return (
     <div className="mx-auto max-w-7xl px-4 pb-20 pt-6 sm:px-6 lg:px-8 lg:pt-10">
       <Breadcrumbs items={[{ href: "/", label: "Ana sayfa" }, { href: "/hediye-rehberi", label: giftGuide.title }]} />
       <SectionHeading as="h1" size="lg" eyebrow="Arzu’nun seçkisi" title={giftGuide.title} description={giftGuide.intro} />
-      <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+      <GiftFinder products={catalogue.map(({ slug, name, category, priceAmount, price, availability, image, imageDetails, editorial, description }) => ({
+        slug, name, category, priceAmount, price, availability, image,
+        imageDetails: imageDetails?.slice(0, 1),
+        description: editorial?.intro ?? description
+      }))} />
+      <h2 className="mt-14 font-serif text-4xl">Özel günlere göre keşfedin</h2>
+      <div className="mt-6 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
         {occasions.map((occasion, index) => {
           const cover = occasion.picks.map(({ slug }) => products.get(slug)).find(Boolean);
           return (
@@ -34,10 +42,10 @@ export default async function GiftGuidePage() {
                   className="product-card-image object-cover"
                 />
               </div>
-              <h2 className="mt-5 flex items-start justify-between gap-3 font-serif text-3xl leading-tight group-hover:text-burgundy">
+              <h3 className="mt-5 flex items-start justify-between gap-3 font-serif text-3xl leading-tight group-hover:text-burgundy">
                 {occasion.title}
                 <ArrowUpRight aria-hidden="true" className="mt-2 h-5 w-5 shrink-0 text-burgundy" />
-              </h2>
+              </h3>
             </Link>
           );
         })}

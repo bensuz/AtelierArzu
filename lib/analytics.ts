@@ -8,7 +8,7 @@ type Item = {
   price?: number;
 };
 
-export function catalogueItem(product: Product): Item {
+export function catalogueItem(product: Pick<Product, "slug" | "name" | "category" | "priceAmount">): Item {
   return {
     item_id: product.slug,
     item_name: product.name,
