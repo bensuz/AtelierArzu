@@ -1,0 +1,32 @@
+{
+  "pages": [
+    "genel",
+    "hediye-rehberi",
+    "yilbasi-hediyeleri",
+    "sevgililer-gunu-hediyeleri",
+    "anneler-gunu-hediyeleri",
+    "dogum-gunu-hediyeleri"
+  ],
+  "products": [
+    "flora",
+    "luna",
+    "livia",
+    "viola",
+    "marina",
+    "mila",
+    "siena",
+    "terra",
+    "rosso",
+    "kakao",
+    "oliva"
+  ],
+  "blog": [
+    "canta-bakimi",
+    "canta-formu",
+    "gunluk-canta",
+    "hediye-canta",
+    "iplik-dokusu",
+    "mini-canta",
+    "orgu-detayi"
+  ]
+}

@@ -6,6 +6,7 @@ import { CookieConsent } from "@/components/cookie-consent";
 import { Newsletter } from "@/components/contact-form";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { shareImage } from "@/lib/share-image";
 import { siteConfig } from "@/lib/site";
 
 const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
@@ -32,20 +33,13 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     locale: "tr_TR",
     type: "website",
-    images: [
-      {
-        url: "/images/atelier-hero.png",
-        width: 1536,
-        height: 1024,
-        alt: "Kroşe çantalar ve iplikler"
-      }
-    ]
+    images: [shareImage("/")]
   },
   twitter: {
     card: "summary_large_image",
     title: defaultTitle,
     description: siteConfig.description,
-    images: ["/images/atelier-hero.png"]
+    images: [shareImage("/")]
   }
 };
 

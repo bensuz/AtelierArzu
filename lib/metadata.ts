@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareImage } from "@/lib/share-image";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 
 type PublicPage = {
@@ -12,9 +13,8 @@ type PublicPage = {
 export function publicPageMetadata({ title, description, path, image, article }: PublicPage): Metadata {
   const url = absoluteUrl(path);
   const shareTitle = `${title} | ${siteConfig.name}`;
-  const shareImage = image
-    ? { ...image, url: absoluteUrl(image.url) }
-    : { url: absoluteUrl("/images/atelier-hero.png"), alt: "Kroşe çantalar ve iplikler", width: 1536, height: 1024 };
+  const cover = shareImage(path, image);
+  const shareCover = { ...cover, url: absoluteUrl(cover.url) };
 
   return {
     title,
@@ -26,14 +26,14 @@ export function publicPageMetadata({ title, description, path, image, article }:
       url,
       siteName: siteConfig.name,
       locale: "tr_TR",
-      images: [shareImage],
+      images: [shareCover],
       ...(article ? { type: "article", ...article } : { type: "website" })
     },
     twitter: {
       card: "summary_large_image",
       title: shareTitle,
       description: description ?? siteConfig.description,
-      images: [shareImage]
+      images: [shareCover]
     }
   };
 }
