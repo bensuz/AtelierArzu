@@ -25,9 +25,6 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.name,
   verification: { other: { "p:domain_verify": "b482a60b1fb72f27443eacaafb9f89d7" } },
-  icons: {
-    icon: { url: "/images/arzudan-monogram.png", type: "image/png" }
-  },
   openGraph: {
     title: defaultTitle,
     description: siteConfig.description,
