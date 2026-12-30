@@ -104,12 +104,12 @@ const blogProjection = `{
   "seoDescription": coalesce(seo.description, excerpt)
 }`;
 
-export async function getProducts(): Promise<Product[]> {
+export async function getProducts({ fresh = false }: { fresh?: boolean } = {}): Promise<Product[]> {
   if (!client) return useSampleContent ? normalizeProducts(products) : [];
   const result = await client.fetch<Product[]>(
     `*[_type == "product"] | order(featured desc, name asc) ${productProjection}`,
     {},
-    { next: { revalidate: 300 } }
+    fresh ? { cache: "no-store" } : { next: { revalidate: 300 } }
   );
   return normalizeProducts(result);
 }

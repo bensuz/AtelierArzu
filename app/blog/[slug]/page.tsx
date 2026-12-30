@@ -107,6 +107,7 @@ export default async function BlogDetailPage({
           },
           publisher: {
             "@type": "Organization",
+            "@id": absoluteUrl("/#organization"),
             name: siteConfig.name,
             logo: { "@type": "ImageObject", url: absoluteUrl("/images/arzudan-logo.png") }
           },

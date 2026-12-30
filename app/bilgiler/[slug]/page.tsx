@@ -30,7 +30,13 @@ export async function generateMetadata({ params }: PolicyPageProps): Promise<Met
   const policy = await getPolicy((await params).slug);
   if (!policy) notFound();
   if (policy.draft) return { title: "Taslak · " + policy.title, robots: { index: false, follow: false } };
-  return publicPageMetadata({ title: policy.title, path: `/bilgiler/${policy.slug}` });
+  return publicPageMetadata({
+    title: policy.title,
+    path: `/bilgiler/${policy.slug}`,
+    description: policy.slug === "cerezler"
+      ? "Arzu’dan sitesinde hangi çerezlerin kullanıldığını, analitik ölçümün nasıl çalıştığını ve çerez tercihlerinizi nasıl değiştirebileceğinizi öğrenin."
+      : undefined
+  });
 }
 
 export default async function PolicyPage({ params }: PolicyPageProps) {

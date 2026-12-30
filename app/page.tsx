@@ -72,7 +72,20 @@ export default async function HomePage() {
       <JsonLd
         data={{
           "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": absoluteUrl("/#website"),
+          name: siteConfig.name,
+          alternateName: "Arzudan",
+          url: absoluteUrl(),
+          inLanguage: "tr-TR",
+          publisher: { "@id": absoluteUrl("/#organization") }
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
           "@type": "Organization",
+          "@id": absoluteUrl("/#organization"),
           name: siteConfig.name,
           url: siteConfig.url,
           logo: absoluteUrl("/images/arzudan-logo.png"),

@@ -94,6 +94,8 @@ export default async function ProductDetailPage({
         data={{
           "@context": "https://schema.org",
           "@type": "Product",
+          "@id": absoluteUrl(`/urunler/${product.slug}#product`),
+          url: absoluteUrl(`/urunler/${product.slug}`),
           name: product.name,
           image: gallery.map((image) => absoluteUrl(image.src)),
           description: intro,
@@ -110,7 +112,7 @@ export default async function ProductDetailPage({
               availability: offerAvailability[product.availability],
               itemCondition: "https://schema.org/NewCondition",
               url: absoluteUrl(`/urunler/${product.slug}`),
-              seller: { "@type": "Organization", name: siteConfig.name }
+              seller: { "@type": "Organization", "@id": absoluteUrl("/#organization"), name: siteConfig.name }
             }
           })
         }}

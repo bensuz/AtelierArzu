@@ -14,7 +14,7 @@ const container = process.env.NODE_ENV === "production" &&
   process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === "true" &&
   gtmId && /^GTM-[A-Z0-9]+$/.test(gtmId) ? gtmId : null;
 
-const defaultTitle = `${siteConfig.name} | El Yapımı Kroşe Çantalar`;
+const defaultTitle = `${siteConfig.name} | El Örgüsü Çantalar ve El Emeği Hediyeler`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

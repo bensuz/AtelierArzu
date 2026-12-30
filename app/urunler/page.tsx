@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/json-ld";
+import { absoluteUrl } from "@/lib/site";
 import { publicPageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
@@ -5,9 +7,9 @@ import { SectionHeading } from "@/components/section-heading";
 import { getProducts } from "@/lib/sanity";
 
 export const metadata = publicPageMetadata({
-  title: "El Yapımı Kroşe Çantalar",
+  title: "El Örgüsü Çanta Modelleri ve Fiyatları",
   description:
-    "Arzu’dan el örgüsü çanta koleksiyonu: omuz çantaları, mini tote modeller ve renkli hasır ip tasarımlar. Fiyat, ölçü ve askı bilgileriyle.",
+    "Arzu’nun elde ördüğü omuz çantalarını, mini tote ve clutch modellerini inceleyin. Renk, fiyat ve hazırlık sürelerini karşılaştırın.",
   path: "/urunler"
 });
 
@@ -33,6 +35,22 @@ export default async function ProductsPage({
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      {!hasActiveFilter && products.length > 0 && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "El örgüsü çantalar",
+            numberOfItems: products.length,
+            itemListElement: products.map((product, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: product.name,
+              url: absoluteUrl(`/urunler/${product.slug}`)
+            }))
+          }}
+        />
+      )}
       <SectionHeading
         as="h1"
         eyebrow="Koleksiyon"
