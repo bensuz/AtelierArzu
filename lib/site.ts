@@ -19,7 +19,7 @@ export const siteConfig = {
   city: businessCity === "-" ? undefined : businessCity || "Ankara",
   maker: "Arzu",
   description:
-    "Arzu’nun tasarlayıp elde ördüğü kroşe çantalar. Az sayıda hazırlanan modeller, renk ve ölçü bilgileri."
+    "El örgüsü omuz çantaları, mini tote, clutch ve yazlık çantalar. Çiçekli, renkli ve sade kroşe modelleri inceleyin, kendinize ya da sevdiklerinize birini seçin."
 };
 
 export const instagramUrl = siteConfig.instagramHandle && /^[a-zA-Z0-9._]+$/.test(siteConfig.instagramHandle)
