@@ -8,6 +8,7 @@ import { instagramUrl, siteConfig, instagramDm } from "@/lib/site";
 
 const navItems: NavItem[] = [
   { href: "/urunler", label: "Ürünler" },
+  { href: "/hediye-rehberi", label: "Hediye Rehberi" },
   { href: "/hakkimizda", label: "Hakkımızda" },
   { href: "/blog", label: "Atölye Notları" },
   { href: "/siparis-rehberi", label: "Sipariş Rehberi" },
@@ -38,16 +39,16 @@ export function Header() {
           />
         </Link>
 
-        <nav aria-label="Ana menü" className="hidden md:block">
+        <nav aria-label="Ana menü" className="hidden lg:block">
           <NavLinks
             items={navItems}
-            className="flex items-center gap-7 lg:gap-9"
-            linkClassName="nav-link focus-ring rounded-sm text-[1.0625rem] font-medium text-charcoal/85 hover:text-charcoal aria-[current=page]:text-burgundy"
+            className="flex items-center gap-4 xl:gap-8"
+            linkClassName="nav-link focus-ring rounded-sm whitespace-nowrap text-[0.9375rem] xl:text-[1.0625rem] font-medium text-charcoal/85 hover:text-charcoal aria-[current=page]:text-burgundy"
           />
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <a href={instagramDm} className="header-cta btn-primary hidden md:inline-flex">
+          <a href={instagramDm} className="header-cta btn-primary hidden lg:inline-flex">
             <Instagram aria-hidden="true" className="h-4 w-4" />
             Instagram
           </a>

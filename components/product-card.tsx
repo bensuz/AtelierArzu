@@ -7,6 +7,7 @@ type ProductCardProps = {
   product: Product;
   priority?: boolean;
   sizes?: string;
+  summary?: string;
 };
 
 const availabilityTone: Record<Product["availability"], string> = {
@@ -15,9 +16,8 @@ const availabilityTone: Record<Product["availability"], string> = {
   "Tükendi": "text-charcoal/50"
 };
 
-export function ProductCard({ product, priority = false, sizes = "(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 90vw" }: ProductCardProps) {
+export function ProductCard({ product, summary, priority = false, sizes = "(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 90vw" }: ProductCardProps) {
   const alt = product.imageDetails?.find((image) => image?.url === product.image)?.alt || `${product.name} el örgüsü çanta`;
-  const summary = product.editorial?.intro ?? product.description;
 
   return (
     <article className="product-card group">
@@ -45,7 +45,7 @@ export function ProductCard({ product, priority = false, sizes = "(min-width: 12
             <span aria-hidden="true">·</span>
             <span className={availabilityTone[product.availability]}>{product.availability}</span>
           </p>
-          <p className="mt-2.5 line-clamp-2 text-sm leading-6 text-charcoal/70">{summary}</p>
+          <p className={`mt-2.5 text-sm leading-6 text-charcoal/70 ${summary ? "" : "line-clamp-2"}`}>{summary ?? product.editorial?.intro ?? product.description}</p>
           <span className="mt-3 inline-block text-sm font-semibold text-burgundy underline decoration-transparent underline-offset-4 motion-safe:transition-colors group-hover:decoration-burgundy">
             Modeli incele
           </span>

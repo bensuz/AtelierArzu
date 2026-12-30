@@ -79,7 +79,7 @@ export function MobileMenu({ items, extras, dmHref, instagramHref, instagramHand
       }
     }
 
-    const desktop = window.matchMedia("(min-width: 768px)");
+    const desktop = window.matchMedia("(min-width: 1024px)");
     function onViewportChange(event: MediaQueryListEvent) {
       if (event.matches) setOpen(false);
     }
@@ -107,7 +107,7 @@ export function MobileMenu({ items, extras, dmHref, instagramHref, instagramHand
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={open ? "Menüyü kapat" : "Menüyü aç"}
-        className="header-menu-button focus-ring relative flex h-11 w-11 items-center justify-center rounded-full border border-charcoal/15 bg-ivory text-charcoal md:hidden"
+        className="header-menu-button focus-ring relative flex h-11 w-11 items-center justify-center rounded-full border border-charcoal/15 bg-ivory text-charcoal lg:hidden"
       >
         <span className="relative block h-5 w-5">
           <Menu aria-hidden="true" className={`absolute inset-0 h-5 w-5 motion-safe:transition-all motion-safe:duration-200 ${open ? "scale-75 opacity-0" : "scale-100 opacity-100"}`} />
@@ -123,7 +123,7 @@ export function MobileMenu({ items, extras, dmHref, instagramHref, instagramHand
         aria-modal="true"
         aria-label="Menü"
         aria-hidden={!open}
-        className={`mobile-panel fixed inset-0 z-[55] flex flex-col bg-ivory text-charcoal md:hidden ${open ? "mobile-panel-open" : "pointer-events-none"}`}
+        className={`mobile-panel fixed inset-0 z-[55] flex flex-col bg-ivory text-charcoal lg:hidden ${open ? "mobile-panel-open" : "pointer-events-none"}`}
       >
         <div className="h-[var(--site-header-height)] shrink-0" aria-hidden="true" />
         <div className="flex flex-1 flex-col overflow-y-auto overscroll-contain px-6 pb-8 pt-4">

@@ -8,6 +8,7 @@ import { instagramUrl, siteConfig } from "@/lib/site";
 
 const footerPages = [
   { href: "/urunler", label: "Ürünler" },
+  { href: "/hediye-rehberi", label: "Hediye Rehberi" },
   { href: "/hakkimizda", label: "Hakkımızda" },
   { href: "/blog", label: "Atölye Notları" },
   { href: "/iletisim", label: "İletişim" }
