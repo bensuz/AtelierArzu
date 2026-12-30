@@ -40,6 +40,7 @@ const productProjection = `{
   closure,
   care,
   makingTime,
+  editorial,
   description,
   capacity,
   designNote,

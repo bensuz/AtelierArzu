@@ -51,6 +51,17 @@ export const product = defineType({
     defineField({ name: "shippingEstimate", title: "Tahmini kargoya veriliş", type: "string", description: "Bu model için doğrulanmış tahmini süre." }),
     defineField({ name: "capacity", title: "İçine ne sığar?", type: "text", rows: 3, description: "Bu modelle denediğiniz eşyaları ve varsa iç ölçüleri yazın." }),
     defineField({ name: "designNote", title: "Arzu’dan tasarım notu", type: "text", rows: 3, description: "Malzeme, form veya askı seçiminizin nedenini kendi ağzınızdan anlatın." }),
+    defineField({
+      name: "editorial",
+      title: "Ürün tanıtımı",
+      type: "object",
+      fields: [
+        defineField({ name: "title", title: "Açıklayıcı başlık", type: "string", validation: (rule) => rule.required() }),
+        defineField({ name: "intro", title: "Kart açıklaması", type: "text", rows: 3, validation: (rule) => rule.required() }),
+        defineField({ name: "highlights", title: "Öne çıkan özellikler", type: "array", of: [{ type: "string" }], validation: (rule) => rule.required().min(3).max(5).unique() }),
+        defineField({ name: "usage", title: "Kullanım önerisi", type: "text", rows: 2 })
+      ]
+    }),
     defineField({ name: "description", title: "Ürün açıklaması", type: "text", rows: 4, validation: (rule) => rule.required().min(20) }),
     defineField({
       name: "image",

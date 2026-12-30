@@ -25,7 +25,8 @@ export default async function ProductsPage({
 
   const filtered = products.filter((product) => {
     const categoryMatch = !params.kategori || product.category === params.kategori;
-    const colorMatch = !params.renk || product.colors.includes(params.renk);
+    const colorMatch = !params.renk || product.colors.includes(params.renk) ||
+      (params.renk === "Mavi" && product.colors.includes("Lacivert"));
     const availabilityMatch = !params.durum || product.availability === params.durum;
     return categoryMatch && colorMatch && availabilityMatch;
   });

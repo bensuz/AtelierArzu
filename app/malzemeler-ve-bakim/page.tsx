@@ -12,10 +12,10 @@ export const metadata = publicPageMetadata({
 });
 
 const careSteps = [
-  { title: "Makinede yıkamayın", text: "Örgü çantaları makinede yıkamak formu bozar. Lekeli alanı nemli bir bezle, ovalamadan temizleyin; önce görünmeyen küçük bir alanda deneyin." },
-  { title: "Düz zeminde, gölgede kurutun", text: "Temizlik sonrası çantayı destekleyerek düz bir yüzeye yatırın. Doğrudan güneş rengi soldurabilir; ısı kaynağından uzak tutun." },
-  { title: "İçini boşaltıp saklayın", text: "Kullanmadığınızda içini boşaltın ve düz bir yerde saklayın. Formunu korumak gerekiyorsa içini hafifçe destekleyin." },
-  { title: "Dolu hâlde asmayın", text: "Uzun süre dolu hâlde askıda kalması özellikle askı ve ağız bölümünde esnemeye yol açabilir. Ağır eşyaları dengeli yerleştirin." }
+  { title: "Kuru bezle temizleyin", text: "Yumuşak ve kuru bir bezle nazikçe temizleyin. Çamaşır makinesinde yıkamayın, suya batırmayın. Deterjan, çamaşır suyu ve kimyasal temizleyiciler kullanmayın." },
+  { title: "Düz zeminde, gölgede kurutun", text: "Islanırsa gölgede, oda sıcaklığında kurumaya bırakın. Doğrudan güneş ışığından ve yüksek ısıdan koruyun." },
+  { title: "Formunu destekleyin", text: "Kullanmadığınız zamanlarda içini hafifçe doldurarak kuru ve havadar bir yerde saklayın." },
+  { title: "Dolu hâlde asmayın", text: "Uzun süre dolu hâlde askıda kalması özellikle askı ve ağız bölümünde esnemeye yol açabilir. Formunu koruması için aşırı ağırlık taşımaktan kaçının." }
 ];
 
 export default function MaterialsPage() {
@@ -48,7 +48,7 @@ export default function MaterialsPage() {
           <p className="eyebrow">Bakım</p>
           <h2 className="mt-4 font-serif text-4xl leading-[1.05] text-charcoal sm:text-5xl">Dört basit öneri</h2>
           <p className="mt-5 text-charcoal/75">
-            İplik, astar ve aksesuarlar farklı bakım gerektirebilir. Çantayı tamamen yıkamadan önce modelin kendi bakım notunu kontrol edin.
+            İplik, astar ve aksesuarlar farklı bakım gerektirebilir. Çantanıza özel önerileri ürün sayfasındaki bakım notunda bulabilirsiniz.
           </p>
           <Link href="/blog/orgu-canta-nasil-temizlenir-ve-saklanir" className="text-link mt-6 inline-block">
             Temizleme ve saklama hakkında ayrıntılı yazı

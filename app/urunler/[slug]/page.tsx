@@ -193,6 +193,15 @@ export default async function ProductDetailPage({
             </dl>
 
             <div className="mt-2 divide-y divide-charcoal/10 border-b border-charcoal/10">
+              {product.editorial?.title && (
+                <details className="faq-item group py-1">
+                  <summary className="focus-ring flex cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-3 text-sm font-semibold text-charcoal">
+                    {product.editorial.title}
+                    <span aria-hidden="true" className="text-lg leading-none text-burgundy group-open:rotate-45 motion-safe:transition-transform">+</span>
+                  </summary>
+                  <p className="whitespace-pre-line pb-4 text-sm leading-6 text-charcoal/75">{product.description}</p>
+                </details>
+              )}
               <details className="faq-item group py-1">
                 <summary className="focus-ring flex cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-3 text-sm font-semibold text-charcoal [&::-webkit-details-marker]:hidden">
                   Bakım
@@ -208,9 +217,17 @@ export default async function ProductDetailPage({
                 </summary>
                 <div className="space-y-2 pb-4 text-sm leading-6 text-charcoal/75">
                   <p><span className="font-medium text-charcoal">Durum:</span> {availability.label}.</p>
-                  <p><span className="font-medium text-charcoal">Hazırlık süresi:</span> {product.makingTime}. Bu süre siparişin hazırlanıp kargoya verilmesine kadar geçen süreyi kapsar; kesin tarihi onaydan önce birlikte netleştiririz.</p>
+                  {product.availability === "Hazır" && product.makingTime === "1–3 iş günü" ? (
+                    <p>Çantanız hazır! Ödemenizin ardından özenle paketlenerek {product.makingTime} içerisinde kargoya teslim edilir.</p>
+                  ) : product.availability === "Sipariş Üzerine" && product.makingTime === "7–10 iş günü" ? (
+                    <p>Bu çantayı siparişiniz üzerine, sizin için ilmek ilmek örüyorum. Hazırlık süresi ödemenizin ardından yaklaşık {product.makingTime}dür.</p>
+                  ) : product.availability === "Tükendi" ? (
+                    <p>Bu model şu anda stokta bulunmuyor. Yeniden üretim seçenekleri için benimle iletişime geçebilirsiniz.</p>
+                  ) : (
+                    <p>Hazırlık süresi — {product.makingTime}</p>
+                  )}
                   {product.shippingEstimate && <p><span className="font-medium text-charcoal">Tahmini kargoya veriliş:</span> {product.shippingEstimate}.</p>}
-                  <p>Kargo süresi, teslimat adresine göre değişir ve hazırlık süresine dahil değildir.</p>
+                  <p>Kargo teslimat süresi hazırlık süresine dahil değildir.</p>
                 </div>
               </details>
               <details className="faq-item group py-1">
@@ -232,6 +249,14 @@ export default async function ProductDetailPage({
                   <h2 className="eyebrow">Arzu’dan not</h2>
                   <p className="mt-2 whitespace-pre-line font-serif text-xl leading-relaxed text-charcoal/85">
                     {product.designNote || product.editorial?.makerNote}
+                  </p>
+                </section>
+              )}
+              {product.editorial?.title && (
+                <section className="border-l-2 border-burgundy/40 pl-5">
+                  <h2 className="eyebrow">Her biri kendine özgü</h2>
+                  <p className="mt-2 font-serif text-xl leading-relaxed text-charcoal/85">
+                    Her çantayı kendi ellerimle, ilmek ilmek örüyorum. El işçiliğinin doğası gereği ölçülerde, örgü dokusunda ve renk tonlarında küçük farklılıklar olabilir. Bu küçük farklılıklar, her parçayı size özel ve benzersiz kılar.
                   </p>
                 </section>
               )}

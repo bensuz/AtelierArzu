@@ -126,7 +126,7 @@ export function applyReviewedCopy(product: Product): Product {
   const colors = (product.colors ?? []).map((item) => correctValue(item));
   if (colors.join("|") !== (product.colors ?? []).join("|")) reviewedFields.colors = (product.colors ?? []).join(", ");
 
-  const reviewedSeo = getReviewedSeo(product.slug);
+  const reviewedSeo = product.editorial ? undefined : getReviewedSeo(product.slug);
   const imageDetails = product.imageDetails?.map((detail, index) => {
     if (!detail) return detail;
     const reviewedAlt = index === 0
@@ -135,9 +135,11 @@ export function applyReviewedCopy(product: Product): Product {
     return { ...detail, alt: reviewedAlt || correctWords(detail.alt) || detail.alt };
   });
 
-  const editorial = getEditorial(product.slug);
+  const editorial = product.editorial ?? getEditorial(product.slug);
   const seoTitle = reviewedSeo?.seo.title || correctWords(product.seoTitle) || product.name;
-  const seoDescription = reviewedSeo?.seo.description || editorial?.intro || correctWords(product.seoDescription) || description;
+  const seoDescription = product.editorial
+    ? product.seoDescription || product.editorial.intro
+    : reviewedSeo?.seo.description || editorial?.intro || correctWords(product.seoDescription) || description;
 
   return {
     ...product,

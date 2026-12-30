@@ -1,4 +1,5 @@
 export type ProductEditorial = {
+  title?: string;
   /** One or two sentences that make this model recognisable. */
   intro: string;
   /** Concrete, visible or data-backed features. */
@@ -38,7 +39,7 @@ export type Product = {
   featured: boolean;
   seoTitle: string;
   seoDescription: string;
-  /** Reviewed editorial copy layered over the Studio record (see lib/product-editorial.json). */
+  /** Studio copy with a local fallback for older records. */
   editorial?: ProductEditorial;
   /** Original Studio values that were replaced by reviewed copy, kept for comparison. */
   reviewedFields?: Partial<Record<"description" | "collection" | "materials" | "closure" | "strap" | "care" | "makingTime" | "colors" | "dimensions", string>>;
